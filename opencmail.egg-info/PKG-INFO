@@ -1,0 +1,116 @@
+Metadata-Version: 2.4
+Name: opencmail
+Version: 0.1.0
+Summary: 网易邮箱垃圾邮件检测工具，支持 OpenAI 兼容接口
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: openai>=1.0.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: click>=8.0
+
+# OpenCMail
+
+网易邮箱（126 / 163 / yeah / 188）垃圾邮件检测工具。通过 IMAP 批量拉取邮件，使用 OpenAI 兼容接口的大模型判断是否为垃圾邮件，支持标记到垃圾邮件夹或批量删除。
+
+## 功能
+
+- 网易邮箱 IMAP 登录（需客户端授权码）
+- 批量拉取收件箱邮件
+- OpenAI 通用接口（可配置 `base_url`，兼容各类中转 API）
+- 大模型检测并输出判定原因
+- 将垃圾邮件移动到「垃圾邮件」文件夹
+- 批量永久删除垃圾邮件
+
+## 快速开始
+
+### 1. 安装
+
+```bash
+pip install -e .
+```
+
+### 2. 配置
+
+复制配置模板并填写：
+
+```bash
+cp config.example.yaml config.yaml
+```
+
+**网易邮箱授权码**：登录网页邮箱 → 设置 → POP3/SMTP/IMAP → 开启 IMAP → 生成客户端授权码（不是登录密码）。
+
+**provider 可选值**：
+
+| provider | 邮箱域名   | IMAP 服务器    |
+|----------|------------|----------------|
+| 126      | @126.com   | imap.126.com   |
+| 163      | @163.com   | imap.163.com   |
+| yeah     | @yeah.net  | imap.yeah.net  |
+| 188      | @188.com   | imap.188.com   |
+
+### 3. 使用
+
+```bash
+# 列出所有配置的账户
+opencmail accounts
+
+# 扫描全部账户
+opencmail scan
+
+# 只扫描指定账户（名称或邮箱地址均可）
+opencmail scan -a 个人126 -a work@163.com
+
+# 列出全部账户邮件
+opencmail list -n 20
+
+# 删除指定账户的邮件（多账户时必须加 -a）
+opencmail delete -a 个人126 123456 -y
+
+# 扫描检测（默认 50 封），检测后询问是否标记
+opencmail scan
+
+# 仅检测不标记
+opencmail scan --dry-run
+
+# 检测并保存结果
+opencmail scan --dry-run -o result.json
+
+# 检测后直接删除垃圾邮件
+opencmail delete-spam -y
+
+# 按 UID 删除指定邮件
+opencmail delete 123 456 -y
+```
+
+## 命令说明
+
+| 命令 | 说明 |
+|------|------|
+| `list` | 列出收件箱邮件 |
+| `scan` | 拉取 → 大模型检测 → 可选移动到垃圾邮件夹 |
+| `delete-spam` | 拉取 → 检测 → 永久删除垃圾邮件 |
+| `delete` | 按 UID 批量删除 |
+
+## 项目结构
+
+```
+opencmail/
+├── opencmail/
+│   ├── config.py      # 配置加载
+│   ├── imap_client.py # 网易 IMAP 客户端
+│   ├── detector.py    # 大模型垃圾邮件检测
+│   └── cli.py         # 命令行入口
+├── config.example.yaml
+├── pyproject.toml
+└── requirements.txt
+```
+
+## 注意事项
+
+- 首次使用建议 `scan --dry-run` 观察判定结果，确认无误后再标记或删除
+- 大模型判定并非 100% 准确，重要邮件请人工复核
+- `config.yaml` 含敏感信息，请勿提交到 Git
+
+## License
+
+MIT

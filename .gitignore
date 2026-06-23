@@ -1,0 +1,10 @@
+config.yaml
+learned_whitelist.json
+spam_queue.json
+logs/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+result.json

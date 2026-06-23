@@ -1,0 +1,72 @@
+# 复制为 config.yaml 后填写
+
+# 多账户配置（推荐）
+accounts:
+  - name: "个人126"
+    address: "your@126.com"
+    auth_code: "your-auth-code"
+    provider: "126"
+  - name: "工作163"
+    address: "your@163.com"
+    auth_code: "your-auth-code"
+    provider: "163"
+  - name: "QQ邮箱"
+    address: "your@qq.com"
+    auth_code: "your-auth-code"
+    provider: "qq"
+
+# 也兼容单账户写法：
+# email:
+#   address: "your@126.com"
+#   auth_code: "your-auth-code"
+#   provider: "126"
+
+openai:
+  api_key: "sk-xxx"
+  base_url: "https://api.openai.com/v1"
+  model: "gpt-4o-mini"
+
+detection:
+  batch_size: 50
+  body_max_chars: 2000
+  concurrent_workers: 5   # 大模型并发检测数
+  request_timeout: 120     # 大模型 API 超时（秒），超时后跳过并记日志
+  imap_timeout: 120         # IMAP 拉取超时（秒）
+
+logging:
+  enabled: true
+  level: INFO
+  dir: logs
+  file_prefix: opencmail
+  console: true
+
+prefilter:
+  # 无正文邮件直接标记为垃圾邮件
+  empty_body_as_spam: true
+  # 可信发件人：域名(github.com)、完整邮箱、或 *@boohee.com 匹配整域
+  trusted_senders:
+    - "github.com"
+    - "apple.com"
+    - "google.com"
+    - "*@boohee.com"
+    - "noreply@service.netease.com"
+    - "mailmarketing@service.netease.com"
+    - "club@service.netease.com"
+    - "notice@email.mitce.com"
+    - "news@newsletter.ftchinese.com"
+    - "dailynews@newsletter.ftchinese.com"
+    - "yto.net.cn"
+    - "ytokefu@yto.net.cn"
+    - "weixinteam@qq.com"
+    - "weixinmphelper@tencent.com"
+    - "alds@agiso.com"
+  auto_learn:
+    enabled: true
+    # 同一发件人或主题连续判定正常 N 次后自动固化白名单
+    consecutive_normal: 3
+    # 同一发件人连续判定垃圾 N 次后自动固化黑名单
+    consecutive_spam: 3
+    storage: "learned_whitelist.json"
+
+spam_queue:
+  storage: "spam_queue.json"
