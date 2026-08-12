@@ -48,18 +48,6 @@ prefilter:
     - "github.com"
     - "apple.com"
     - "google.com"
-    - "*@boohee.com"
-    - "noreply@service.netease.com"
-    - "mailmarketing@service.netease.com"
-    - "club@service.netease.com"
-    - "notice@email.mitce.com"
-    - "news@newsletter.ftchinese.com"
-    - "dailynews@newsletter.ftchinese.com"
-    - "yto.net.cn"
-    - "ytokefu@yto.net.cn"
-    - "weixinteam@qq.com"
-    - "weixinmphelper@tencent.com"
-    - "alds@agiso.com"
   auto_learn:
     enabled: true
     # 同一发件人或主题连续判定正常 N 次后自动固化白名单
